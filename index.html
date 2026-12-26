@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>आवेदन साथी - हिंदी आवेदन पत्र बनाएँ</title>
+<meta name="description" content="छुट्टी, बैंक, बिजली शिकायत, प्रमाण पत्र और नौकरी के लिए हिंदी आवेदन पत्र मुफ़्त बनाएँ और कॉपी करें।">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Tiro+Devanagari+Hindi&display=swap">
+<style>
+:root{--bg:#eef1f7;--panel:#fff;--paper:#fffefa;--fg:#17213a;--muted:#59647d;--ink:#1d3a8a;--on:#fff;--rule:#cbdaf0;--margin:#d9606b;--line:#c5cde0}
+@media (prefers-color-scheme:dark){:root{--bg:#10141f;--panel:#1a2030;--paper:#1d2436;--fg:#e8ecf7;--muted:#9da8c2;--ink:#9db4ff;--on:#10141f;--rule:#303c5a;--margin:#b9535f;--line:#38435f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Mukta,system-ui,sans-serif;padding:20px 16px 40px}
+main{max-width:960px;margin:auto}
+h1{margin:0;font-size:2rem;font-weight:800;color:var(--ink);line-height:1.3}
+header p{margin:0 0 16px;color:var(--muted)}
+#types{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+button{font:600 15px Mukta,system-ui,sans-serif;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:8px 14px}
+button[aria-pressed="true"],#copy{background:var(--ink);border-color:var(--ink);color:var(--on)}
+:focus-visible{outline:3px solid var(--margin);outline-offset:2px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start}
+@media (max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:10px;background:var(--panel);padding:16px;border-radius:12px}
+label{display:grid;gap:3px;font-weight:600;font-size:14px}
+input,textarea{font:16px Mukta,system-ui,sans-serif;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+#letter{margin:0;background:var(--paper) repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);border-left:3px double var(--margin);padding:32px 16px;font:17px/32px "Tiro Devanagari Hindi",serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+#status{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<header><h1>आवेदन साथी</h1><p>प्रकार चुनें, जानकारी भरें, पत्र कॉपी करें।</p></header>
+<div id="types"></div>
+<div class="cols">
+<form id="f">
+<label>किसको (पद)<input id="to"></label>
+<label>संस्था / कार्यालय<input id="org" placeholder="जैसे: राजकीय विद्यालय"></label>
+<label>शहर<input id="city" placeholder="जैसे: जयपुर"></label>
+<label>आपका नाम<input id="name" placeholder="पूरा नाम"></label>
+<label><span id="idl"></span><input id="idn"></label>
+<label>मोबाइल (वैकल्पिक)<input id="phone" inputmode="tel"></label>
+<label><span id="dl"></span><textarea id="detail" rows="3"></textarea></label>
+<label>दिनांक<input id="date" type="date"></label>
+</form>
+<section>
+<pre id="letter"></pre>
+<div class="bar"><button id="copy" type="button">पत्र कॉपी करें</button><button id="clear" type="button">जानकारी मिटाएँ</button><span id="status" role="status"></span></div>
+</section>
+</div>
+</main>
+<script>
+const T={
+leave:{n:"छुट्टी",to:"प्रधानाचार्य महोदय",id:"कक्षा / पद",dl:"छुट्टी का कारण और तारीखें",ph:"बुखार होने के कारण 28 से 30 दिसंबर तक",sub:"अवकाश हेतु प्रार्थना पत्र",body:d=>`निवेदन है कि ${d} मेरा उपस्थित होना संभव नहीं है।\n\nअतः मुझे इस अवधि का अवकाश प्रदान करने की कृपा करें।`},
+cert:{n:"प्रमाण पत्र",to:"प्रधानाचार्य महोदय",id:"कक्षा / अनुक्रमांक",dl:"कौन-सा प्रमाण पत्र और क्यों",ph:"चरित्र प्रमाण पत्र, नए कॉलेज में प्रवेश के लिए",sub:"प्रमाण पत्र जारी करने हेतु आवेदन",body:d=>`निवेदन है कि मुझे निम्न प्रमाण पत्र की आवश्यकता है:\n${d}\n\nअतः इसे शीघ्र जारी करने की कृपा करें।`},
+bank:{n:"बैंक",to:"शाखा प्रबंधक महोदय",id:"खाता संख्या",dl:"आपको क्या करवाना है",ph:"खाते में नया मोबाइल नंबर जोड़ना",sub:"बैंक खाते से संबंधित आवेदन",body:d=>`निवेदन है कि मेरा खाता आपकी शाखा में है। मेरा अनुरोध इस प्रकार है:\n${d}\n\nअतः आवश्यक कार्रवाई करने की कृपा करें।`},
+power:{n:"बिजली शिकायत",to:"सहायक अभियंता महोदय",id:"उपभोक्ता संख्या",dl:"समस्या क्या है",ph:"पिछले तीन दिन से बार-बार बिजली कट रही है",sub:"बिजली समस्या के समाधान हेतु शिकायत",body:d=>`निवेदन है कि हमारे यहाँ यह समस्या है:\n${d}\n\nअतः इसकी जाँच करवाकर शीघ्र समाधान करने की कृपा करें।`},
+job:{n:"नौकरी",to:"प्रबंधक महोदय",id:"पद जिसके लिए आवेदन है",dl:"योग्यता और अनुभव",ph:"12वीं पास, कंप्यूटर का ज्ञान, 1 वर्ष का अनुभव",sub:"नौकरी हेतु आवेदन",body:(d,i)=>`निवेदन है कि आपके यहाँ ${i} पद के लिए मेरा आवेदन स्वीकार करें।\n\nयोग्यता और अनुभव:\n${d}\n\nअतः मुझे साक्षात्कार का अवसर देने की कृपा करें।`}
+};
+const $=id=>document.getElementById(id),F=["to","org","city","name","idn","phone","detail","date"];
+let cur="leave";
+const today=()=>{const n=new Date();return new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+function render(){
+ const t=T[cur],v=k=>$(k).value.trim()||"________";
+ const d=$("date").value?$("date").value.split("-").reverse().join("/"):"________";
+ $("letter").textContent=`सेवा में,\n${$("to").value.trim()||t.to},\n${v("org")},\n${v("city")}\n\nदिनांक: ${d}\n\nविषय: ${t.sub}\n\nमहोदय/महोदया,\n\n${t.body(v("detail"),v("idn"))}\n\nधन्यवाद।\n\nप्रार्थी,\n${v("name")}${cur!=="job"?`\n${t.id}: ${v("idn")}`:""}${$("phone").value.trim()?`\nमोबाइल: ${$("phone").value.trim()}`:""}`;
+}
+function save(){try{const o={cur};F.forEach(k=>o[k]=$(k).value);localStorage.setItem("aavedan",JSON.stringify(o))}catch(e){}}
+function pick(k){
+ cur=k;const t=T[k];
+ $("to").placeholder=t.to;$("idl").textContent=t.id;$("dl").textContent=t.dl;$("detail").placeholder=t.ph;
+ [...$("types").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
+ $("status").textContent="";render();
+}
+for(const k in T){const b=document.createElement("button");b.type="button";b.dataset.k=k;b.textContent=T[k].n;b.onclick=()=>{if(k!==cur){$("to").value="";$("idn").value="";$("detail").value=""}pick(k);save()};$("types").append(b)}
+$("f").addEventListener("input",()=>{render();save();$("status").textContent=""});
+$("f").addEventListener("submit",e=>e.preventDefault());
+$("copy").onclick=()=>{
+ const sel=()=>{getSelection().selectAllChildren($("letter"));$("status").textContent="पत्र चुन दिया गया है, अब कॉपी दबाएँ।"};
+ try{navigator.clipboard.writeText($("letter").textContent).then(()=>$("status").textContent="कॉपी हो गया।",sel)}catch(e){sel()}
+};
+$("clear").onclick=()=>{$("f").reset();$("date").value=today();render();save();$("status").textContent="जानकारी मिटा दी गई।"};
+let s={};try{s=JSON.parse(localStorage.getItem("aavedan"))||{}}catch(e){}
+F.forEach(k=>$(k).value=s[k]||"");$("date").value||=today();
+pick(T[s.cur]?s.cur:"leave");
+</script>
+</body>
+</html>
